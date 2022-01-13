@@ -1,0 +1,180 @@
+syntax = "proto3";
+
+package fullstory.protoc_gen_typescript.plugin.testdata;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+// Service comment.
+service Protoservice {
+    // Method comment.
+    // Multiline method comment.
+    rpc Do(Protobuf) returns (Protobuf) {
+    } // With trailing method comment.
+
+    rpc DoNot(Protobuf) returns (Protobuf);
+}
+
+// Deprecated service comment
+service DeprecatedProtoservice {
+    option deprecated = true;
+
+    // Deprecated method comment
+    rpc Deprecated(Protobuf) returns (Protobuf) {
+        option deprecated = true;
+    }
+}
+
+service DeprecatedProtoservice2 {
+    // no element comments
+
+    option deprecated = true;
+
+    rpc Deprecated(Protobuf) returns (Protobuf) {
+        option deprecated = true;
+    }
+}
+// Enum comment.
+enum ProtoEnum {
+    // Enum field comment.
+    UNKNOWN = 0;
+
+    FOO = 1; // Trailing enum field comment.
+    BAR = 2;
+    BAZ = 3 [deprecated = true];
+}
+
+// Enum comment
+enum DeprecatedEnum {
+    option deprecated = true;
+
+    DEPRECATED_UNKNOWN = 0;
+
+    ONE = 1 [deprecated = true];
+
+    // enum val comment
+    TWO = 2 [deprecated = true];
+}
+
+// Message comment.
+message Protobuf {
+    option deprecated = true;
+    // Field comment.
+    ProtoEnum foo = 1;
+    string name = 2; // Trailing field comment.
+    bytes who = 33;
+    google.protobuf.Timestamp date = 3;
+    google.protobuf.Duration dur = 34;
+    google.protobuf.Struct obj = 4 [deprecated = true];
+
+    // One-of comment.
+    oneof num {
+        google.protobuf.Int32Value ooi32 = 5;
+        // Comment on one-of field.
+        google.protobuf.Int64Value ooi64 = 6;
+        google.protobuf.UInt32Value oou32 = 7;
+        google.protobuf.UInt64Value oou64 = 8;
+        google.protobuf.FloatValue oof32 = 9;
+        google.protobuf.DoubleValue oof64 = 10;
+        int32 oo_primitive = 36;
+        // This one is not used anymore
+        int32 deprecated_fld = 38 [deprecated = true];
+    }
+
+    google.protobuf.BytesValue bb = 11 [json_name = "bytes"];
+    google.protobuf.StringValue str_val = 12;
+    google.protobuf.BoolValue boo = 35;
+
+    int32 i32 = 13;
+    int64 i64 = 14;
+    uint32 u32 = 15;
+    uint64 u64 = 16;
+    sint32 si32 = 39;
+    sint64 si64 = 40;
+    fixed32 f32 = 41;
+    fixed64 f64 = 42;
+    sfixed32 sf32 = 43;
+    sfixed64 sf64 = 44;
+
+    repeated int32 i32_array = 17;
+    repeated int64 i64_array = 18;
+    repeated uint32 u32_array = 19;
+    repeated uint64 u64_array = 20;
+
+    map<int32, string> i32_to_string_map = 21;
+    map<int64, string> i64_to_string_map = 22;
+    map<uint32, string> u32_to_string_map = 23;
+    map<uint64, string> u64_to_string_map = 24;
+    map<string, int32> string_to_i32_map = 25;
+    map<string, int64> string_to_i64_map = 26;
+    map<string, uint32> string_to_u32_map = 27;
+    map<string, uint64> string_to_u64_map = 28;
+
+    google.protobuf.ListValue list = 29;
+    google.protobuf.Value val = 30;
+    google.protobuf.Any any = 31;
+
+    repeated Protobuf message_array = 32;
+}
+
+// Message comment
+message Outer {
+    message Nested {
+        // Message comment
+        // Multi line!
+        message NestedTwice {
+            // Nested enum comment
+            enum NestedEnum {
+                FOO = 0;
+                // Nested enum val comment
+                BAR = 1;
+                BAZ = 2;
+            }
+
+            Outer.NestedEnum different_level_fld = 1;
+            int32 nested_test_fld = 2;
+        }
+
+        Nested same_level_field = 1;
+        // Field comment
+        // Multi line
+        NestedTwice.NestedEnum very_nested_enum_field = 2;
+        int32 nested_test_fld = 3;
+    }
+
+    enum NestedEnum {
+        // Nested enum val comment
+        FOO = 0;
+        BAR = 1;
+        // Nested enum val comment
+        // Multi line!
+        BAZ = 2;
+    }
+
+    // Field comment
+    Outer.Nested same_level_field = 1;
+    Nested.NestedTwice next_level_field = 2;
+    int32 nested_test_fld = 3;
+    NestedEnum enum_field = 4;
+    // Field comment
+    Nested.NestedTwice.NestedEnum very_nested_enum_field = 5;
+    map<string, Nested.NestedTwice.NestedEnum> string_enum_map = 6;
+    map<string, OuterForOneOf> string_msg_map = 7;
+}
+
+message OuterForOneOf {
+    message NestedWithOneOf {
+        // Nested oneof comment
+        oneof num {
+            // Nested oneof field comment
+            int32 int32_oneof_fld = 4;
+            int64 int64_oneof_fld = 5;
+            Outer.NestedEnum foo = 6;
+        }
+    }
+
+    int32 fld = 1;
+}

@@ -1,0 +1,11 @@
+{
+  "include": [
+    "**/*.ts*"
+  ],
+  "compilerOptions": {
+    "lib": [
+      "es2017"
+    ],
+    "types": []
+  }
+}
