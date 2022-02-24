@@ -8,6 +8,7 @@ import (
 	"net/http"
 
 	"github.com/fullstorydev/grpchan/httpgrpc"
+	_ "github.com/fullstorydev/protoc-gen-typescript"
 	"github.com/fullstorydev/protoc-gen-typescript/examples/httpchat"
 	"google.golang.org/grpc"
 )
