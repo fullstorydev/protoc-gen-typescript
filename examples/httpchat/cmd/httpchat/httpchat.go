@@ -9,8 +9,10 @@ import (
 
 	"github.com/fullstorydev/grpchan/httpgrpc"
 	_ "github.com/fullstorydev/protoc-gen-typescript"
-	"github.com/fullstorydev/protoc-gen-typescript/examples/httpchat"
 	"google.golang.org/grpc"
+
+	"github.com/fullstorydev/protoc-gen-typescript/examples/httpchat"
+	"github.com/fullstorydev/protoc-gen-typescript/examples/httpchat/internal"
 )
 
 const (
@@ -21,16 +23,20 @@ const (
 func main() {
 	flag.Parse()
 
-	svc := &Server{}
+	svc := &internal.Server{}
 	httpGrpcServer := httpgrpc.NewServer(httpgrpc.WithBasePath("/grpc/"))
 	httpchat.RegisterChatServer(httpGrpcServer, svc)
+
+	mux := http.NewServeMux()
+	mux.Handle("/", http.FileServer(http.FS(internal.Assets)))
+	mux.Handle("/grpc/", httpGrpcServer)
+	httpServer := http.Server{Handler: mux}
 
 	hl, err := net.Listen("tcp", httpAddr)
 	if err != nil {
 		log.Fatalf("failed it listen on socket %s: %v", httpAddr, err)
 	}
 	log.Printf("HTTP listening on %s", httpAddr)
-	httpServer := http.Server{Handler: httpGrpcServer}
 	go httpServer.Serve(hl)
 	defer httpServer.Close()
 

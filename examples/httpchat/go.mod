@@ -1,6 +1,6 @@
 module github.com/fullstorydev/protoc-gen-typescript/examples/httpchat
 
-go 1.13
+go 1.16
 
 require (
 	github.com/fullstorydev/protoc-gen-typescript v0.0.0
