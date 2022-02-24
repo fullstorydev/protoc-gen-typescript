@@ -8,8 +8,9 @@ import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 
 service Chat {
+  // Send a message.
   rpc Send(SendRequest) returns (google.protobuf.Empty) {}
-  // Chat joins the chat room and sends chat messages.
+  // Fetch recent messages.
   rpc Fetch(FetchRequest) returns (FetchResponse) {}
 }
 

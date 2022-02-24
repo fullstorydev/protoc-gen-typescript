@@ -11,19 +11,13 @@ export namespace Protoservice {
    * Multiline method comment.
    * With trailing method comment.
    */
-  export function Do(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): { promise: () => Promise<Protobuf>, endpoint: string } {
-    return {
-      promise: () => sender(req, DoEndpoint),
-      endpoint: DoEndpoint
-    };
+  export function Do(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): () => Promise<Protobuf> {
+    return () => sender(req, DoEndpoint);
   }
 
   export const DoNotEndpoint = "/grpc/fullstory.protoc_gen_typescript.plugin.testdata.Protoservice/DoNot";
-  export function DoNot(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): { promise: () => Promise<Protobuf>, endpoint: string } {
-    return {
-      promise: () => sender(req, DoNotEndpoint),
-      endpoint: DoNotEndpoint
-    };
+  export function DoNot(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): () => Promise<Protobuf> {
+    return () => sender(req, DoNotEndpoint);
   }
 }
 
@@ -40,11 +34,8 @@ export namespace DeprecatedProtoservice {
    *
    * @deprecated
    */
-  export function Deprecated(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): { promise: () => Promise<Protobuf>, endpoint: string } {
-    return {
-      promise: () => sender(req, DeprecatedEndpoint),
-      endpoint: DeprecatedEndpoint
-    };
+  export function Deprecated(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): () => Promise<Protobuf> {
+    return () => sender(req, DeprecatedEndpoint);
   }
 }
 
@@ -53,11 +44,8 @@ export namespace DeprecatedProtoservice2 {
 
   export const DeprecatedEndpoint = "/grpc/fullstory.protoc_gen_typescript.plugin.testdata.DeprecatedProtoservice2/Deprecated";
   /** @deprecated */
-  export function Deprecated(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): { promise: () => Promise<Protobuf>, endpoint: string } {
-    return {
-      promise: () => sender(req, DeprecatedEndpoint),
-      endpoint: DeprecatedEndpoint
-    };
+  export function Deprecated(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): () => Promise<Protobuf> {
+    return () => sender(req, DeprecatedEndpoint);
   }
 }
 

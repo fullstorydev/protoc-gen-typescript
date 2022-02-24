@@ -19,8 +19,9 @@ const _ = grpc.SupportPackageIsVersion7
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ChatClient interface {
+	// Send a message.
 	Send(ctx context.Context, in *SendRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	// Chat joins the chat room and sends chat messages.
+	// Fetch recent messages.
 	Fetch(ctx context.Context, in *FetchRequest, opts ...grpc.CallOption) (*FetchResponse, error)
 }
 
@@ -54,8 +55,9 @@ func (c *chatClient) Fetch(ctx context.Context, in *FetchRequest, opts ...grpc.C
 // All implementations must embed UnimplementedChatServer
 // for forward compatibility
 type ChatServer interface {
+	// Send a message.
 	Send(context.Context, *SendRequest) (*emptypb.Empty, error)
-	// Chat joins the chat room and sends chat messages.
+	// Fetch recent messages.
 	Fetch(context.Context, *FetchRequest) (*FetchResponse, error)
 	mustEmbedUnimplementedChatServer()
 }

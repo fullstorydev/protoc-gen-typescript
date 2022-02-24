@@ -5,20 +5,15 @@ import * as protobuf from '../../../../google/protobuf';
 export namespace Chat {
 
   export const SendEndpoint = "/grpc/fullstory.protoc_gen_typescript.examples.httpchat.Chat/Send";
-  export function Send(sender: (req: SendRequest, endpoint: string) => Promise<{}>, req: SendRequest): { promise: () => Promise<{}>, endpoint: string } {
-    return {
-      promise: () => sender(req, SendEndpoint),
-      endpoint: SendEndpoint
-    };
+  /** Send a message. */
+  export function Send(sender: (req: SendRequest, endpoint: string) => Promise<{}>, req: SendRequest): () => Promise<{}> {
+    return () => sender(req, SendEndpoint);
   }
 
   export const FetchEndpoint = "/grpc/fullstory.protoc_gen_typescript.examples.httpchat.Chat/Fetch";
-  /** Chat joins the chat room and sends chat messages. */
-  export function Fetch(sender: (req: FetchRequest, endpoint: string) => Promise<FetchResponse>, req: FetchRequest): { promise: () => Promise<FetchResponse>, endpoint: string } {
-    return {
-      promise: () => sender(req, FetchEndpoint),
-      endpoint: FetchEndpoint
-    };
+  /** Fetch recent messages. */
+  export function Fetch(sender: (req: FetchRequest, endpoint: string) => Promise<FetchResponse>, req: FetchRequest): () => Promise<FetchResponse> {
+    return () => sender(req, FetchEndpoint);
   }
 }
 
