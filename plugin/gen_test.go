@@ -13,6 +13,10 @@ import (
 	"github.com/jhump/protoreflect/desc"
 	"github.com/jhump/protoreflect/desc/protoparse"
 	"github.com/jhump/protoreflect/dynamic"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/reflect/protodesc"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/dynamicpb"
 	"gotest.tools/v3/assert"
 )
 
@@ -74,10 +78,13 @@ func TestMarshal(t *testing.T) {
 		in, expect string
 	}{
 		{`{}`, `{}`},
+		{`{ "foo": 1 }`, `{"foo":1}`},
 		{`{ "foo": 0 }`, `{}`},                        // 0 values don't survive round trip
 		{`{ "ooi32": 0 }`, `{"ooi32":0}`},             // unless they are part of a oneof
 		{`{ "ooPrimitive": 0 }`, `{"ooPrimitive":0}`}, // unless they are part of a oneof
+		{`{ "oou32": 2 }`, `{"oou32":2}`},
 		{`{ "ooi32": 1, "oou32": 2 }`, `{"oou32":2}`}, // last oneof wins
+		{`{ "ooi32": 1 }`, `{"ooi32":1}`},
 		{`{ "oou32": 2, "ooi32": 1 }`, `{"ooi32":1}`}, // last oneof wins
 	}
 	for _, tc := range tcs {
@@ -163,4 +170,100 @@ const emptyMsg = `{
   "f64": "0",
   "sf32": 0,
   "sf64": "0"
+}`
+
+// This test helps us ensure that our Typescript types are correct, we can try out various Go JSON serializations
+// and verify they make sense for the Typescript def.
+func TestMarshalV2(t *testing.T) {
+	fds := parse(t)
+	assert.Equal(t, 1, len(fds), "wrong")
+	md := fds[0].FindMessage("fullstory.protoc_gen_typescript.plugin.testdata.Protobuf")
+	assert.Assert(t, md != nil)
+
+	fdsV2 := desc.ToFileDescriptorSet(md.GetFile())
+	fileV2, err := protodesc.NewFiles(fdsV2)
+	assert.NilError(t, err)
+	descV2, err := fileV2.FindDescriptorByName(protoreflect.FullName(md.GetFullyQualifiedName()))
+	assert.NilError(t, err)
+
+	// Slightly tweak our default marshaller to not emit defaults for these match tests.
+	m := protojson.MarshalOptions{
+		UseEnumNumbers: true,
+		// EmitUnpopulated: true,
+	}
+
+	u := protojson.UnmarshalOptions{
+		DiscardUnknown: true,
+	}
+
+	tcs := []struct {
+		in, expect string
+	}{
+		{`{}`, `{}`},
+		{`{ "foo": 1 }`, `{"foo":1}`},
+		{`{ "foo": 0 }`, `{}`},                        // 0 values don't survive round trip
+		{`{ "ooi32": 0 }`, `{"ooi32":0}`},             // unless they are part of a oneof
+		{`{ "ooPrimitive": 0 }`, `{"ooPrimitive":0}`}, // unless they are part of a oneof
+		{`{ "oou32": 2 }`, `{"oou32":2}`},
+		//{`{ "ooi32": 1, "oou32": 2 }`, `{"oou32":2}`}, // last oneof wins
+		{`{ "ooi32": 1 }`, `{"ooi32":1}`},
+		//{`{ "oou32": 2, "ooi32": 1 }`, `{"ooi32":1}`}, // last oneof wins
+	}
+
+	for _, tc := range tcs {
+		p := dynamicpb.NewMessage(descV2.(protoreflect.MessageDescriptor))
+		err := u.Unmarshal([]byte(tc.in), p)
+		assert.NilError(t, err)
+		out, err := m.Marshal(p)
+		assert.NilError(t, err)
+		t.Log(string(out))
+		assert.Equal(t, tc.expect, string(out), "wrong")
+	}
+
+	// Test empty output with emit defaults (normal).
+	m.EmitUnpopulated = true
+	m.Indent = "  "
+	p := dynamicpb.NewMessage(descV2.(protoreflect.MessageDescriptor))
+	out, err := m.Marshal(p)
+	assert.NilError(t, err)
+	t.Log(string(out))
+	assert.Equal(t, emptyMsgV2, string(out), "wrong")
+}
+
+const emptyMsgV2 = `{
+  "foo":  0,
+  "name":  "",
+  "who":  "",
+  "date":  null,
+  "dur":  null,
+  "obj":  null,
+  "bytes":  null,
+  "strVal":  null,
+  "boo":  null,
+  "i32":  0,
+  "i64":  "0",
+  "u32":  0,
+  "u64":  "0",
+  "si32":  0,
+  "si64":  "0",
+  "f32":  0,
+  "f64":  "0",
+  "sf32":  0,
+  "sf64":  "0",
+  "i32Array":  [],
+  "i64Array":  [],
+  "u32Array":  [],
+  "u64Array":  [],
+  "i32ToStringMap":  {},
+  "i64ToStringMap":  {},
+  "u32ToStringMap":  {},
+  "u64ToStringMap":  {},
+  "stringToI32Map":  {},
+  "stringToI64Map":  {},
+  "stringToU32Map":  {},
+  "stringToU64Map":  {},
+  "list":  null,
+  "val":  null,
+  "any":  null,
+  "messageArray":  []
 }`

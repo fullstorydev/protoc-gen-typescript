@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-option go_package = "github.com/fullstorydev/protoc-gen-typescript/examples/httpchat";
-
 package fullstory.protoc_gen_typescript.examples.httpchat;
+
+option go_package = "github.com/fullstorydev/protoc-gen-typescript/examples/httpchat";
 
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
