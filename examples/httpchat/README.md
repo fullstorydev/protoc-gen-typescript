@@ -4,14 +4,6 @@ A simple chat server that illustrates gRPC-over-HTTP from TypeScript -> Go via X
 
 ## Install
 
-### Remote
-
-```bash
-go install github.com/fullstorydev/protoc-gen-typescript/examples/httpchat/...@latest
-```
-
-### Local
-
 ```bash
 git clone https://github.com/fullstorydev/protoc-gen-typescript.git
 cd protoc-gen-typescript/examples/httpchat

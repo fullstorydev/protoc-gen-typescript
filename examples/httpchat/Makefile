@@ -9,8 +9,11 @@ all: $(GOPATH)/bin/httpchat
 		--go_opt=paths=source_relative \
 		--go-grpc_out=. \
 		--go-grpc_opt=paths=source_relative \
-		--typescript_out=./ts \
+		--typescript_out=./internal/app/src \
 		$<
 
-$(GOPATH)/bin/httpchat: httpchat.pb.go httpchat_grpc.pb.go $(shell find . -name "*.go" -type f)
+$(GOPATH)/bin/httpchat: httpchat.pb.go httpchat_grpc.pb.go internal/app/build/index.html $(shell find . -name "*.go" -type f)
 	go install ./cmd/httpchat
+
+internal/app/build/index.html: $(shell find internal/app/src -type f) $(shell find internal/app/public -type f)
+	cd internal/app && npm run build

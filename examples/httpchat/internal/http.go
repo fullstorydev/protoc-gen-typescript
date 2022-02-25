@@ -6,7 +6,7 @@ import (
 )
 
 var (
-	//go:embed s
+	//go:embed app/build
 	_assets embed.FS
-	Assets, _ = fs.Sub(_assets, "s")
+	Assets, _ = fs.Sub(_assets, "app/build")
 )
