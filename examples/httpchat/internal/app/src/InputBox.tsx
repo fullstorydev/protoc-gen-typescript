@@ -1,0 +1,22 @@
+import React from 'react';
+
+interface InputBoxProps {
+    value: string;
+    onChange: (value: string) => void;
+    onSubmit: () => void;
+}
+
+// Input box captures text input.
+const InputBox: React.FC<InputBoxProps> = ({value, onChange, onSubmit}) => {
+    return (
+        <form onSubmit={e => {
+            e.preventDefault()
+            onSubmit()
+        }}>
+            <input value={value} onChange={e => onChange(e.target.value)}/>
+            <button type="submit">Send</button>
+        </form>
+    );
+};
+
+export default InputBox

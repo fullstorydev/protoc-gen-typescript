@@ -43,7 +43,7 @@ export namespace Duration {
     let i = vStr.indexOf('.');
     let prefix = vStr;
     let trailing = '';
-    if (i != -1) {
+    if (i !== -1) {
       prefix = vStr.slice(0, i);
       trailing = vStr.slice(i + 1);
       trailing = trailing.slice(0, 9);
@@ -51,7 +51,7 @@ export namespace Duration {
 
     if (trailing.length) {
       // some number of fractional digits, thus needs a decimal and possibly some padding to reach a multiple of three (matching proto spec)
-      while (trailing.length % 3 != 0) {
+      while (trailing.length % 3 !== 0) {
         trailing += '0';
       }
       return `${prefix}.${trailing}s` as duration;
@@ -82,7 +82,7 @@ export namespace Duration {
   // Convert an integral number of millis into a duration. Any fractional millis are truncated.
   export function fromMillis(millis: number): duration {
     millis = Math.trunc(millis)
-    if (millis == 0) {
+    if (millis === 0) {
       return '0s' as duration
     } else if (millis > 0 && millis < 1000) {
       return '0.' + millis.toString().padStart(3, '0') + 's' as duration
@@ -93,7 +93,7 @@ export namespace Duration {
     let str = millis.toString()
     let sec = str.substring(0, str.length - 3)
     let nan = str.substring(str.length - 3, str.length)
-    if (nan == '000') {
+    if (nan === '000') {
       return sec + 's' as duration
     } else {
       return sec + '.' + nan + 's' as duration
@@ -122,7 +122,7 @@ export namespace Duration {
     if (!dur) {
       return null
     }
-    if (dur.nanos == 0) {
+    if (dur.nanos === 0) {
       return (dur.seconds.toString() + 's') as duration
     }
 

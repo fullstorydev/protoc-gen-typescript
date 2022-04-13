@@ -1,26 +1,50 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, {useEffect, useRef, useState} from 'react';
+import InputBox from './InputBox'
+import MessageView from './MessageView'
 import './App.css';
+import {Chat, Event} from "./fullstory/protoc_gen_typescript/examples/httpchat";
+import {Timestamp} from "./google/protobuf";
+import {xhrPost} from "./xhr";
+
+const USER = "Chat User" // TODO: UI to change your name.
+const POLL_INTERVAL = 5000
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [who, setWho] = useState<string>(USER)
+    const [message, setMessage] = useState<string>("")
+    const [messages, setMessages] = useState<Event[]>([])
+
+    const lastFetch = useRef<Date | null>(null)
+    const fetchNewMessages = async function () {
+        const rsp = await Chat.Fetch(xhrPost(), {since: Timestamp.fromDate(lastFetch.current)})()
+        lastFetch.current = Timestamp.toDate(rsp.serverTime)
+        setMessages(m => [...m, ...rsp.event])
+    }
+
+    useEffect(() => {
+        let timeoutId: ReturnType<typeof setTimeout>;
+
+        const cb = () => {
+            fetchNewMessages().catch(e => console.log(e)).finally(() => {
+                timeoutId = setTimeout(cb, POLL_INTERVAL)
+            })
+        }
+        cb()
+
+        return () => clearTimeout(timeoutId)
+    }, [])
+
+    let sendMessage = () => {
+        // Send a message, then immediately poll the server so we can render the message we sent.
+        Chat.Send(xhrPost(), {who, what: message})().then(fetchNewMessages)
+    }
+
+    return (
+        <div>
+            <MessageView messages={messages}/>
+            <InputBox value={message} onChange={setMessage} onSubmit={sendMessage}/>
+        </div>
+    );
 }
 
 export default App;

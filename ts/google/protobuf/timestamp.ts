@@ -94,7 +94,7 @@ export namespace Timestamp {
     }
 
     let str = numToString(ts.seconds * 1000)
-    if (ts.nanos == 0) {
+    if (ts.nanos === 0) {
       return str as timestamp
     }
     str = str.slice(0, str.length - 1)

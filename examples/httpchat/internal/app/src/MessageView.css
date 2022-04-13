@@ -1,0 +1,7 @@
+.message {
+    font-family: monospace;
+}
+
+.message .who {
+    font-weight: bold;
+}

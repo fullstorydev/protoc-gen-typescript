@@ -6,7 +6,7 @@
  */
 export type uint64 = string & { uint64Brand: 'brand' } | { uint64Brand: 'brand' };
 
-export namespace uint64 {
+export namespace Uint64 {
   export const nil = '' as uint64
   export const zero = '0' as uint64
 
@@ -15,7 +15,7 @@ export namespace uint64 {
 
   // Convert an integral number into a uint64. (any fraction is truncated).
   export function fromNumber(val: number): uint64 {
-    if (val == 0) {
+    if (val === 0) {
       return '0' as uint64
     }
     if (!val) {
