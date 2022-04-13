@@ -1,10 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react';
-import InputBox from './InputBox'
-import MessageView from './MessageView'
-import './App.css';
 import {Chat, Event} from "./fullstory/protoc_gen_typescript/examples/httpchat";
 import {Timestamp} from "./google/protobuf";
+
+import InputBox from './InputBox'
+import MessageView from './MessageView'
+import NameBox from "./NameBox";
 import {xhrPost} from "./xhr";
+import './App.css';
 
 const USER = "Chat User" // TODO: UI to change your name.
 const POLL_INTERVAL = 5000
@@ -41,7 +43,10 @@ function App() {
 
     return (
         <div>
+            <NameBox value={who} onChange={setWho}/>
+            <hr/>
             <MessageView messages={messages}/>
+            <hr/>
             <InputBox value={message} onChange={setMessage} onSubmit={sendMessage}/>
         </div>
     );

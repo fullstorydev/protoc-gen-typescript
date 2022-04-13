@@ -17,3 +17,6 @@ $(GOPATH)/bin/httpchat: httpchat.pb.go httpchat_grpc.pb.go internal/app/build/in
 
 internal/app/build/index.html: $(shell find internal/app/src -type f) $(shell find internal/app/public -type f)
 	cd internal/app && npm run build
+
+clean:
+	rm -rf internal/app/build

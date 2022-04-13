@@ -1,7 +1,8 @@
 import React from 'react'
-import './MessageView.css'
 import {Event} from "./fullstory/protoc_gen_typescript/examples/httpchat";
 import {Timestamp} from "./google/protobuf";
+
+import './MessageView.css'
 
 interface MessageViewProps {
     messages: Event[];
