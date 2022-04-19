@@ -12,6 +12,7 @@ const InputBox: React.FC<InputBoxProps> = ({value, onChange, onSubmit}) => {
         <form onSubmit={e => {
             e.preventDefault()
             onSubmit()
+            onChange("")
         }}>
             <input value={value} onChange={e => onChange(e.target.value)}/>
             <button type="submit">Send</button>
