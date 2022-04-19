@@ -1,6 +1,6 @@
 // DO NOT EDIT -- generated from httpchat.proto
 
-import * as protobuf from '../../../../google/protobuf';
+import * as protobuf from '@fullstory/protobuf/google/protobuf';
 
 export namespace Chat {
 

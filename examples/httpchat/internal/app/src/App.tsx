@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Chat, Event } from "./fullstory/protoc_gen_typescript/examples/httpchat";
-import { Timestamp } from "./google/protobuf";
+import { Timestamp } from "@fullstory/protobuf/google/protobuf";
 
 import InputBox from './InputBox'
 import MessageView from './MessageView'

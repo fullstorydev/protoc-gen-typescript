@@ -1,0 +1,19 @@
+{
+  "name": "@fullstory/protobuf",
+  "version": "0.0.1",
+  "description": "protoc-gen-typescript support library",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "fmt": "npx typescript-formatter -r",
+    "prepublish": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Scott Blum",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^4.6.3"
+  }
+}
