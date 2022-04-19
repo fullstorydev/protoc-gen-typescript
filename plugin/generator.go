@@ -6,8 +6,9 @@ import (
 	"strings"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/golang/protobuf/protoc-gen-go/descriptor"
 	"github.com/jhump/protoreflect/desc"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/descriptorpb"
 )
 
 type generator struct {
@@ -289,43 +290,43 @@ func (g *generator) typeWithFullName(fld *desc.FieldDescriptor) string {
 
 func (g *generator) baseType(fld *desc.FieldDescriptor) string {
 	switch fld.GetType() {
-	case descriptor.FieldDescriptorProto_TYPE_DOUBLE:
+	case descriptorpb.FieldDescriptorProto_TYPE_DOUBLE:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_FLOAT:
+	case descriptorpb.FieldDescriptorProto_TYPE_FLOAT:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_INT64:
+	case descriptorpb.FieldDescriptorProto_TYPE_INT64:
 		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.int64"
-	case descriptor.FieldDescriptorProto_TYPE_UINT64:
+	case descriptorpb.FieldDescriptorProto_TYPE_UINT64:
 		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.uint64"
-	case descriptor.FieldDescriptorProto_TYPE_INT32:
+	case descriptorpb.FieldDescriptorProto_TYPE_INT32:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_FIXED64:
+	case descriptorpb.FieldDescriptorProto_TYPE_FIXED64:
 		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.uint64"
-	case descriptor.FieldDescriptorProto_TYPE_FIXED32:
+	case descriptorpb.FieldDescriptorProto_TYPE_FIXED32:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_BOOL:
+	case descriptorpb.FieldDescriptorProto_TYPE_BOOL:
 		return "boolean"
-	case descriptor.FieldDescriptorProto_TYPE_STRING:
+	case descriptorpb.FieldDescriptorProto_TYPE_STRING:
 		return "string"
-	case descriptor.FieldDescriptorProto_TYPE_MESSAGE:
+	case descriptorpb.FieldDescriptorProto_TYPE_MESSAGE:
 		return g.makeTypeRef(fld.GetMessageType())
-	case descriptor.FieldDescriptorProto_TYPE_BYTES:
+	case descriptorpb.FieldDescriptorProto_TYPE_BYTES:
 		return "string"
-	case descriptor.FieldDescriptorProto_TYPE_UINT32:
+	case descriptorpb.FieldDescriptorProto_TYPE_UINT32:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_ENUM:
+	case descriptorpb.FieldDescriptorProto_TYPE_ENUM:
 		return g.makeTypeRef(fld.GetEnumType())
-	case descriptor.FieldDescriptorProto_TYPE_SFIXED32:
+	case descriptorpb.FieldDescriptorProto_TYPE_SFIXED32:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_SFIXED64:
+	case descriptorpb.FieldDescriptorProto_TYPE_SFIXED64:
 		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.int64"
-	case descriptor.FieldDescriptorProto_TYPE_SINT32:
+	case descriptorpb.FieldDescriptorProto_TYPE_SINT32:
 		return "number"
-	case descriptor.FieldDescriptorProto_TYPE_SINT64:
+	case descriptorpb.FieldDescriptorProto_TYPE_SINT64:
 		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.int64"
 	default:
@@ -334,7 +335,7 @@ func (g *generator) baseType(fld *desc.FieldDescriptor) string {
 }
 
 func (g *generator) makeTypeRef(d desc.Descriptor) string {
-	if t, ok := googleTypes[d.GetFullyQualifiedName()]; ok {
+	if t, ok := googleTypes[protoreflect.FullName(d.GetFullyQualifiedName())]; ok {
 		if strings.HasPrefix(t, "protobuf.") {
 			g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		}

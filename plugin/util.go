@@ -3,14 +3,15 @@ package plugin
 import (
 	"strings"
 
-	"github.com/golang/protobuf/proto"
-	"github.com/golang/protobuf/ptypes/any"
-	"github.com/golang/protobuf/ptypes/duration"
-	"github.com/golang/protobuf/ptypes/empty"
-	structpb "github.com/golang/protobuf/ptypes/struct"
-	"github.com/golang/protobuf/ptypes/timestamp"
-	"github.com/golang/protobuf/ptypes/wrappers"
 	"github.com/jhump/protoreflect/desc"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/known/anypb"
+	"google.golang.org/protobuf/types/known/durationpb"
+	"google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/structpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
+	"google.golang.org/protobuf/types/known/wrapperspb"
 )
 
 var (
@@ -18,27 +19,27 @@ var (
 	//
 	// https://developers.google.com/protocol-buffers/docs/proto3#json
 	googleTypes = stringTypeList(map[proto.Message]string{
-		&empty.Empty{}:          "{}",
-		&timestamp.Timestamp{}:  "protobuf.timestamp",
-		&duration.Duration{}:    "protobuf.duration",
-		&wrappers.Int32Value{}:  "number",
-		&wrappers.Int64Value{}:  "protobuf.int64",
-		&wrappers.UInt32Value{}: "number",
-		&wrappers.UInt64Value{}: "protobuf.uint64",
-		&wrappers.FloatValue{}:  "number",
-		&wrappers.DoubleValue{}: "number",
-		&wrappers.StringValue{}: "string",
-		&wrappers.BytesValue{}:  "string",
-		&wrappers.BoolValue{}:   "boolean",
-		&any.Any{}:              "object",
-		&structpb.Struct{}:      "object",
-		&structpb.Value{}:       "unknown",
-		&structpb.ListValue{}:   "unknown[]",
+		&emptypb.Empty{}:          "{}",
+		&timestamppb.Timestamp{}:  "protobuf.timestamp",
+		&durationpb.Duration{}:    "protobuf.duration",
+		&wrapperspb.Int32Value{}:  "number",
+		&wrapperspb.Int64Value{}:  "protobuf.int64",
+		&wrapperspb.UInt32Value{}: "number",
+		&wrapperspb.UInt64Value{}: "protobuf.uint64",
+		&wrapperspb.FloatValue{}:  "number",
+		&wrapperspb.DoubleValue{}: "number",
+		&wrapperspb.StringValue{}: "string",
+		&wrapperspb.BytesValue{}:  "string",
+		&wrapperspb.BoolValue{}:   "boolean",
+		&anypb.Any{}:              "object",
+		&structpb.Struct{}:        "object",
+		&structpb.Value{}:         "unknown",
+		&structpb.ListValue{}:     "unknown[]",
 	})
 )
 
-func stringTypeList(in map[proto.Message]string) map[string]string {
-	ret := map[string]string{}
+func stringTypeList(in map[proto.Message]string) map[protoreflect.FullName]string {
+	ret := map[protoreflect.FullName]string{}
 	for k, v := range in {
 		ret[proto.MessageName(k)] = v
 	}
@@ -50,7 +51,7 @@ func stringTypeList(in map[proto.Message]string) map[string]string {
 
 // Returns true if the target type is a well-known Google type we can generate code for.
 func isTranslatableGoogleType(d desc.Descriptor) bool {
-	_, ok := googleTypes[d.GetFullyQualifiedName()]
+	_, ok := googleTypes[protoreflect.FullName(d.GetFullyQualifiedName())]
 	return ok
 }
 
