@@ -1,4 +1,4 @@
-import {timestamp} from "./google/protobuf";
+import { timestamp } from "./google/protobuf";
 
 
 // A precise representation of google.protobuf.Timestamp.
@@ -114,7 +114,7 @@ export namespace Timestamp {
     if (pos < 0) {
       // e.g. 0001-01-01T00:00:00Z
       let millis = Date.parse(t)
-      return {seconds: millis / 1000, nanos: 0}
+      return { seconds: millis / 1000, nanos: 0 }
     } else {
       // e.g. 0001-01-01T00:00:00.000000Z
       let millis = Date.parse(t.slice(0, pos) + 'Z')

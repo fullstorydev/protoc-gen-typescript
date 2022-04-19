@@ -1,4 +1,4 @@
-import {duration} from "./google/protobuf";
+import { duration } from "./google/protobuf";
 
 // A precise representation of google.protobuf.Duration.
 export interface Duration {
@@ -149,7 +149,7 @@ export namespace Duration {
   function parse(d: string): Duration {
     let pos = d.indexOf(".")
     if (pos < 0) {
-      return {seconds: parseInt(d.slice(0, d.length - 1), 10), nanos: 0}
+      return { seconds: parseInt(d.slice(0, d.length - 1), 10), nanos: 0 }
     } else {
       let nanos = parseInt(d.slice(pos + 1, d.length - 1).substring(0, 9).padEnd(9, '0'), 10);
       let seconds = parseInt(d.slice(0, pos), 10);

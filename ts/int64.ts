@@ -1,4 +1,4 @@
-import {int64} from "./google/protobuf";
+import { int64 } from "./google/protobuf";
 
 export namespace Int64 {
   export const nil = '' as int64
