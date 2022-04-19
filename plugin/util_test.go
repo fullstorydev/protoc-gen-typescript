@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/reflect/protoreflect"
 	"gotest.tools/v3/assert"
 )
 
@@ -26,7 +27,7 @@ func TestRelative(t *testing.T) {
 }
 
 func TestMaps(t *testing.T) {
-	expect := map[string]string{
+	expect := map[protoreflect.FullName]string{
 		"google.protobuf.Empty":       "{}",
 		"google.protobuf.Timestamp":   "protobuf.timestamp",
 		"google.protobuf.Duration":    "protobuf.duration",
