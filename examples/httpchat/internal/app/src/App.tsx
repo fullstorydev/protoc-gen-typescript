@@ -6,13 +6,13 @@ import InputBox from './InputBox'
 import MessageView from './MessageView'
 import NameBox from "./NameBox";
 import {xhrPost} from "./xhr";
-import './App.css';
+import {usePersistentString} from "./usePersistentString";
 
 const USER = "Chat User" // TODO: UI to change your name.
 const POLL_INTERVAL = 5000
 
 function App() {
-    const [who, setWho] = useState<string>(USER)
+    const [who, setWho] = usePersistentString("chatuser", USER)
     const [message, setMessage] = useState<string>("")
     const [messages, setMessages] = useState<Event[]>([])
 
