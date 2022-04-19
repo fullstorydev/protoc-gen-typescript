@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package fullstory.protoc_gen_typescript.plugin.testdata;
+package testdata;
 
 option go_package = "github.com/fullstorydev/protoc-gen-typescript/plugin/testdata";
 

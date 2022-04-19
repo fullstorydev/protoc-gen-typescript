@@ -48,7 +48,7 @@ func TestGenerate(t *testing.T) {
 		assert.NilError(t, err)
 
 		// Make sure it matches on-disk expected output
-		file := filepath.Join("../ts/", name)
+		file := filepath.Join("./", name)
 		expect, err := ioutil.ReadFile(file)
 		assert.NilError(t, err, "failed to read: %s", name)
 
@@ -67,7 +67,7 @@ func TestGenerate(t *testing.T) {
 func TestMarshal(t *testing.T) {
 	fds := parse(t)
 	assert.Equal(t, 1, len(fds), "wrong")
-	md := fds[0].FindMessage("fullstory.protoc_gen_typescript.plugin.testdata.Protobuf")
+	md := fds[0].FindMessage("testdata.Protobuf")
 	assert.Assert(t, md != nil)
 
 	// Slightly tweak our default marshaller to not emit defaults for these match tests.
@@ -177,7 +177,7 @@ const emptyMsg = `{
 func TestMarshalV2(t *testing.T) {
 	fds := parse(t)
 	assert.Equal(t, 1, len(fds), "wrong")
-	md := fds[0].FindMessage("fullstory.protoc_gen_typescript.plugin.testdata.Protobuf")
+	md := fds[0].FindMessage("testdata.Protobuf")
 	assert.Assert(t, md != nil)
 
 	fdsV2 := desc.ToFileDescriptorSet(md.GetFile())
@@ -231,39 +231,39 @@ func TestMarshalV2(t *testing.T) {
 }
 
 const emptyMsgV2 = `{
-  "foo":  0,
-  "name":  "",
-  "who":  "",
-  "date":  null,
-  "dur":  null,
-  "obj":  null,
-  "bytes":  null,
-  "strVal":  null,
-  "boo":  null,
-  "i32":  0,
-  "i64":  "0",
-  "u32":  0,
-  "u64":  "0",
-  "si32":  0,
-  "si64":  "0",
-  "f32":  0,
-  "f64":  "0",
-  "sf32":  0,
-  "sf64":  "0",
-  "i32Array":  [],
-  "i64Array":  [],
-  "u32Array":  [],
-  "u64Array":  [],
-  "i32ToStringMap":  {},
-  "i64ToStringMap":  {},
-  "u32ToStringMap":  {},
-  "u64ToStringMap":  {},
-  "stringToI32Map":  {},
-  "stringToI64Map":  {},
-  "stringToU32Map":  {},
-  "stringToU64Map":  {},
-  "list":  null,
-  "val":  null,
-  "any":  null,
-  "messageArray":  []
+  "foo": 0,
+  "name": "",
+  "who": "",
+  "date": null,
+  "dur": null,
+  "obj": null,
+  "bytes": null,
+  "strVal": null,
+  "boo": null,
+  "i32": 0,
+  "i64": "0",
+  "u32": 0,
+  "u64": "0",
+  "si32": 0,
+  "si64": "0",
+  "f32": 0,
+  "f64": "0",
+  "sf32": 0,
+  "sf64": "0",
+  "i32Array": [],
+  "i64Array": [],
+  "u32Array": [],
+  "u64Array": [],
+  "i32ToStringMap": {},
+  "i64ToStringMap": {},
+  "u32ToStringMap": {},
+  "u64ToStringMap": {},
+  "stringToI32Map": {},
+  "stringToI64Map": {},
+  "stringToU32Map": {},
+  "stringToU64Map": {},
+  "list": null,
+  "val": null,
+  "any": null,
+  "messageArray": []
 }`

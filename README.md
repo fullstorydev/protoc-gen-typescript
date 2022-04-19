@@ -57,8 +57,8 @@ You will need typescript definitions for:
 - protobuf.int64
 - protobuf.uint64
 
-There are helper methods to correctly convert between these wire format types
-and more useful Typescript representations.
+There are helper methods to correctly convert between these wire format types and more useful Typescript
+representations.
 
 ## Proto service definitions
 
@@ -69,4 +69,5 @@ TODO: notes about proto service definitions.
 TODO: notes about Go service integration and GRPC.
 
 <!-- Links Appendix -->
+
 [json]: https://developers.google.com/protocol-buffers/docs/proto3#json

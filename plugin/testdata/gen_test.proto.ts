@@ -1,11 +1,12 @@
 // DO NOT EDIT -- generated from gen_test.proto
 
-import * as protobuf from '../../../../google/protobuf';
+import * as protobuf from '../google/protobuf';
 
 /** Service comment. */
 export namespace Protoservice {
 
-  export const DoEndpoint = "/grpc/fullstory.protoc_gen_typescript.plugin.testdata.Protoservice/Do";
+  export const DoEndpoint = "/grpc/testdata.Protoservice/Do";
+
   /**
    * Method comment.
    * Multiline method comment.
@@ -15,7 +16,8 @@ export namespace Protoservice {
     return () => sender(req, DoEndpoint);
   }
 
-  export const DoNotEndpoint = "/grpc/fullstory.protoc_gen_typescript.plugin.testdata.Protoservice/DoNot";
+  export const DoNotEndpoint = "/grpc/testdata.Protoservice/DoNot";
+
   export function DoNot(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): () => Promise<Protobuf> {
     return () => sender(req, DoNotEndpoint);
   }
@@ -28,7 +30,8 @@ export namespace Protoservice {
  */
 export namespace DeprecatedProtoservice {
 
-  export const DeprecatedEndpoint = "/grpc/fullstory.protoc_gen_typescript.plugin.testdata.DeprecatedProtoservice/Deprecated";
+  export const DeprecatedEndpoint = "/grpc/testdata.DeprecatedProtoservice/Deprecated";
+
   /**
    * Deprecated method comment
    *
@@ -42,7 +45,8 @@ export namespace DeprecatedProtoservice {
 /** @deprecated */
 export namespace DeprecatedProtoservice2 {
 
-  export const DeprecatedEndpoint = "/grpc/fullstory.protoc_gen_typescript.plugin.testdata.DeprecatedProtoservice2/Deprecated";
+  export const DeprecatedEndpoint = "/grpc/testdata.DeprecatedProtoservice2/Deprecated";
+
   /** @deprecated */
   export function Deprecated(sender: (req: Protobuf, endpoint: string) => Promise<Protobuf>, req: Protobuf): () => Promise<Protobuf> {
     return () => sender(req, DeprecatedEndpoint);
