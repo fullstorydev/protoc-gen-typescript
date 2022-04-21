@@ -22,7 +22,9 @@ func (o *output) ImportType(typ string, path string) {
 }
 
 func (o *output) ImportAs(as string, path string) {
-	path = relative(o.Pkg, path)
+	if !strings.HasPrefix(path, "@") {
+		path = relative(o.Pkg, path)
+	}
 	o.Imports = append(o.Imports, importSpec{
 		As:   as,
 		Path: path,
