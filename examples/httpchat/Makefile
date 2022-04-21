@@ -20,3 +20,4 @@ internal/app/build/index.html: $(shell find internal/app/src -type f) $(shell fi
 
 clean:
 	rm -rf internal/app/build
+	rm -rf *.pb.go

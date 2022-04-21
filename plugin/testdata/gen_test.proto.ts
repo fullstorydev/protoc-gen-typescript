@@ -1,6 +1,6 @@
 // DO NOT EDIT -- generated from gen_test.proto
 
-import * as protobuf from '../google/protobuf';
+import * as protobuf from '@fullstorydev/protobuf/google/protobuf';
 
 /** Service comment. */
 export namespace Protoservice {
