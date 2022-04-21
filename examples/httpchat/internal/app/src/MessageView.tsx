@@ -1,5 +1,5 @@
 import React from 'react'
-import { Timestamp } from "@fullstory/protobuf";
+import { Timestamp } from "@fullstorydev/protobuf";
 
 import { Event } from "./fullstory/protoc_gen_typescript/examples/httpchat";
 import './MessageView.css'

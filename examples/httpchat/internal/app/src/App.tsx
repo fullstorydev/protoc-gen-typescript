@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Timestamp, xhrPost } from "@fullstory/protobuf";
+import { Timestamp, xhrPost } from "@fullstorydev/protobuf";
 
 import { Chat, Event } from "./fullstory/protoc_gen_typescript/examples/httpchat";
 import InputBox from './InputBox'

@@ -294,15 +294,15 @@ func (g *generator) baseType(fld *desc.FieldDescriptor) string {
 	case descriptor.FieldDescriptorProto_TYPE_FLOAT:
 		return "number"
 	case descriptor.FieldDescriptorProto_TYPE_INT64:
-		g.output.ImportAs("protobuf", "@fullstory/protobuf/google/protobuf")
+		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.int64"
 	case descriptor.FieldDescriptorProto_TYPE_UINT64:
-		g.output.ImportAs("protobuf", "@fullstory/protobuf/google/protobuf")
+		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.uint64"
 	case descriptor.FieldDescriptorProto_TYPE_INT32:
 		return "number"
 	case descriptor.FieldDescriptorProto_TYPE_FIXED64:
-		g.output.ImportAs("protobuf", "@fullstory/protobuf/google/protobuf")
+		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.uint64"
 	case descriptor.FieldDescriptorProto_TYPE_FIXED32:
 		return "number"
@@ -321,12 +321,12 @@ func (g *generator) baseType(fld *desc.FieldDescriptor) string {
 	case descriptor.FieldDescriptorProto_TYPE_SFIXED32:
 		return "number"
 	case descriptor.FieldDescriptorProto_TYPE_SFIXED64:
-		g.output.ImportAs("protobuf", "@fullstory/protobuf/google/protobuf")
+		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.int64"
 	case descriptor.FieldDescriptorProto_TYPE_SINT32:
 		return "number"
 	case descriptor.FieldDescriptorProto_TYPE_SINT64:
-		g.output.ImportAs("protobuf", "@fullstory/protobuf/google/protobuf")
+		g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		return "protobuf.int64"
 	default:
 		panic("Unknown type: " + fld.GetType().String())
@@ -336,7 +336,7 @@ func (g *generator) baseType(fld *desc.FieldDescriptor) string {
 func (g *generator) makeTypeRef(d desc.Descriptor) string {
 	if t, ok := googleTypes[d.GetFullyQualifiedName()]; ok {
 		if strings.HasPrefix(t, "protobuf.") {
-			g.output.ImportAs("protobuf", "@fullstory/protobuf/google/protobuf")
+			g.output.ImportAs("protobuf", "@fullstorydev/protobuf/google/protobuf")
 		}
 		return t
 	}

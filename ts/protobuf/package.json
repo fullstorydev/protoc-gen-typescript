@@ -1,5 +1,5 @@
 {
-  "name": "@fullstory/protobuf",
+  "name": "@fullstorydev/protobuf",
   "version": "0.0.1",
   "description": "protoc-gen-typescript support library",
   "main": "index.js",
@@ -10,7 +10,8 @@
     "prepublish": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": ["gRPC", "protobuf", "protoc"],
+  "repository": "github:fullstorydev/protoc-gen-typescript",
   "author": "Scott Blum",
   "license": "MIT",
   "devDependencies": {
