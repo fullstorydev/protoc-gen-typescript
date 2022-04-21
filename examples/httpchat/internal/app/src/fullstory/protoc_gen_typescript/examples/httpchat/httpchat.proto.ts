@@ -4,14 +4,14 @@ import * as protobuf from '@fullstorydev/protobuf/google/protobuf';
 
 export namespace Chat {
 
-  export const SendEndpoint = "/grpc/fullstory.protoc_gen_typescript.examples.httpchat.Chat/Send";
+  export const SendEndpoint = "/fullstory.protoc_gen_typescript.examples.httpchat.Chat/Send";
 
   /** Send a message. */
   export function Send(sender: (req: SendRequest, endpoint: string) => Promise<{}>, req: SendRequest): () => Promise<{}> {
     return () => sender(req, SendEndpoint);
   }
 
-  export const FetchEndpoint = "/grpc/fullstory.protoc_gen_typescript.examples.httpchat.Chat/Fetch";
+  export const FetchEndpoint = "/fullstory.protoc_gen_typescript.examples.httpchat.Chat/Fetch";
 
   /** Fetch recent messages. */
   export function Fetch(sender: (req: FetchRequest, endpoint: string) => Promise<FetchResponse>, req: FetchRequest): () => Promise<FetchResponse> {

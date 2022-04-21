@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Timestamp, xhrPost } from "@fullstorydev/protobuf";
+import { Timestamp } from "@fullstorydev/protobuf";
 
 import { Chat, Event } from "./fullstory/protoc_gen_typescript/examples/httpchat";
 import InputBox from './InputBox'
 import MessageView from './MessageView'
 import NameBox from "./NameBox";
 import { usePersistentString } from "./usePersistentString";
+import { xhrPost } from "./xhr";
 
 const USER = "Chat User" // TODO: UI to change your name.
 const POLL_INTERVAL = 5000

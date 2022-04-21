@@ -74,7 +74,7 @@ import
 {{if eq .Kind "service" -}}
 {{.Comment}}export namespace {{.Name}} {
 {{range .Methods}}
-  export const {{.Name}}Endpoint = "/grpc/{{.Svc}}/{{.Name}}";
+  export const {{.Name}}Endpoint = "/{{.Svc}}/{{.Name}}";
 
 {{.Comment}}  export function {{.Name}}(sender: (req: {{.In}}, endpoint: string) => Promise<{{.Out}}>, req: {{.In}}): () => Promise<{{.Out}}> {
     return () => sender(req, {{.Name}}Endpoint);
