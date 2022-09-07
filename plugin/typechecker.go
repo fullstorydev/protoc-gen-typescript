@@ -114,6 +114,10 @@ func (tc *typeChecker) collectMessage(msg *desc.MessageDescriptor, mustGen bool)
 	tc.push(msg)
 	defer tc.pop(msg)
 
+	if parent, ok := msg.GetParent().(*desc.MessageDescriptor); ok {
+		tc.collectMessage(parent, true)
+	}
+
 	for _, msg := range msg.GetNestedMessageTypes() {
 		tc.collectMessage(msg, false)
 	}

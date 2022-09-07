@@ -267,13 +267,6 @@ func (g *generator) typeWithFullName(fld *desc.FieldDescriptor) string {
 			}
 		}
 
-		// Add the fully qualified name
-		fldParent := fld.GetParent()
-		if _, ok := fldParent.(*desc.MessageDescriptor); ok {
-			fieldAncestryName := getFullNameWithoutPackage(fldParent)
-			typ = fieldAncestryName + "." + typ
-		}
-
 		return importedPackageName + typ
 	}
 
@@ -342,21 +335,31 @@ func (g *generator) makeTypeRef(d desc.Descriptor) string {
 		return t
 	}
 
-	// Same file, use the simple name.
+	// Same file, no import.
 	if g.fd == d.GetFile() {
-		return d.GetName()
+		return getFullNameWithoutPackage(d)
 	}
 
 	// Same package, use the simple name, but add an import.
 	pkg := pkgFor(d.GetFile())
 	if g.pkg == pkg {
-		g.output.ImportType(d.GetName(), d.GetFile().GetName())
-		return d.GetName()
+		// Import the most enclosing parent.
+		parent := d
+		for {
+			if p, ok := parent.GetParent().(*desc.MessageDescriptor); ok {
+				parent = p
+			} else {
+				break
+			}
+		}
+
+		g.output.ImportType(parent.GetName(), d.GetFile().GetName())
+		return getFullNameWithoutPackage(d)
 	}
 
 	// Cross package, use the package qualified simple name, and add an import.
 	g.output.ImportAs(makePackageNameValid(d.GetFile().GetPackage()), pkg)
-	return fmt.Sprintf("%s.%s", d.GetFile().GetPackage(), d.GetName())
+	return fmt.Sprintf("%s.%s", d.GetFile().GetPackage(), getFullNameWithoutPackage(d))
 }
 
 func comments(d desc.Descriptor, indent string) string {
