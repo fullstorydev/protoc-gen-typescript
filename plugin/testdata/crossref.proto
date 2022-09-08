@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package testdata;
+
+import "gen_test.proto";
+import "sub/sub.proto";
+
+message CrossRefs {
+    testdata.Outer outer = 1;
+    testdata.Outer.Nested nested = 2;
+    testdata.sub.Sub sub = 3;
+    testdata.sub.Sub.Nested subnested = 4;
+}

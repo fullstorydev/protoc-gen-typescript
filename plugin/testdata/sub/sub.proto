@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package testdata.sub;
+
+message Sub {
+    message Nested {
+        string nested_fld = 1;
+    }
+    string fld = 1;
+}

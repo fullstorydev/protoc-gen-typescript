@@ -27,17 +27,13 @@ var (
 	}
 )
 
-func parse(t *testing.T) []*desc.FileDescriptor {
-	fds, err := parser.ParseFiles("gen_test.proto")
-	assert.NilError(t, err)
-	return fds
-}
-
 func TestGenerate(t *testing.T) {
-	fds := parse(t)
+	fds, err := parser.ParseFiles("gen_test.proto", "crossref.proto")
+	assert.NilError(t, err)
+
 	req := &plugins.CodeGenRequest{Files: fds}
 	rsp := plugins.NewCodeGenResponse("", nil)
-	err := DoCodeGen(req, rsp)
+	err = DoCodeGen(req, rsp)
 	assert.NilError(t, err)
 
 	got := 0
@@ -59,13 +55,15 @@ func TestGenerate(t *testing.T) {
 		return nil
 	})
 	assert.NilError(t, err)
-	assert.Equal(t, 2, got, "wrong number of output files")
+	assert.Equal(t, 3, got, "wrong number of output files")
 }
 
 // This test helps us ensure that our Typescript types are correct, we can try out various Go JSON serializations
 // and verify they make sense for the Typescript def.
 func TestMarshal(t *testing.T) {
-	fds := parse(t)
+	fds, err := parser.ParseFiles("gen_test.proto")
+	assert.NilError(t, err)
+
 	assert.Equal(t, 1, len(fds), "wrong")
 	md := fds[0].FindMessage("testdata.Protobuf")
 	assert.Assert(t, md != nil)
@@ -102,7 +100,7 @@ func TestMarshal(t *testing.T) {
 	m.EmitDefaults = true
 	m.Indent = "  "
 	var out strings.Builder
-	err := m.Marshal(&out, dynamic.NewMessage(md))
+	err = m.Marshal(&out, dynamic.NewMessage(md))
 	assert.NilError(t, err)
 	t.Log(out.String())
 	assert.Equal(t, emptyMsg, out.String(), "wrong")
@@ -175,7 +173,8 @@ const emptyMsg = `{
 // This test helps us ensure that our Typescript types are correct, we can try out various Go JSON serializations
 // and verify they make sense for the Typescript def.
 func TestMarshalV2(t *testing.T) {
-	fds := parse(t)
+	fds, err := parser.ParseFiles("gen_test.proto")
+	assert.NilError(t, err)
 	assert.Equal(t, 1, len(fds), "wrong")
 	md := fds[0].FindMessage("testdata.Protobuf")
 	assert.Assert(t, md != nil)
