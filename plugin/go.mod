@@ -14,6 +14,6 @@ require (
 require (
 	github.com/jhump/gopoet v0.0.0-20190322174617-17282ff210b3 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
-	golang.org/x/net v0.0.0-20200625001655-4c5254603344 // indirect
+	golang.org/x/net v0.23.0 // indirect
 	google.golang.org/genproto v0.0.0-20200526211855-cb27e3aa2013 // indirect
 )
